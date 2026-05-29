@@ -252,6 +252,43 @@ const STATS = [
   { value: '0', label: 'Setup Required' },
 ];
 
+const FOOTER_LINKS = [
+  { label: 'Features', href: '#features' },
+  { label: 'Languages', href: '#languages' },
+  { label: 'Open Editor', href: '/editor' },
+  { label: 'Contact', href: 'mailto:support@debugra.tech' },
+];
+
+const SOCIAL_LINKS = [
+  {
+    label: 'GitHub',
+    href: 'https://github.com/omkhandare55/Debugra',
+    icon: (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+        <path d="M12 1C5.925 1 1 5.925 1 12a11 11 0 0 0 7.532 10.472c.55.1.75-.238.75-.53v-1.87c-3.064.666-3.71-1.48-3.71-1.48-.5-1.26-1.22-1.596-1.22-1.596-1-.68.076-.666.076-.666 1.12.08 1.71 1.16 1.71 1.16.98 1.68 2.57 1.2 3.2.92.1-.72.38-1.2.7-1.47-2.44-.28-5-1.22-5-5.42 0-1.2.42-2.18 1.1-2.95-.12-.28-.48-1.42.1-2.96 0 0 .9-.28 2.95 1.1a10.2 10.2 0 0 1 5.36 0c2.05-1.38 2.95-1.1 2.95-1.1.58 1.54.22 2.68.1 2.96.68.77 1.1 1.75 1.1 2.95 0 4.2-2.56 5.14-5 5.42.4.34.76 1 .76 2.02v3c0 .3.2.64.76.53A11 11 0 0 0 23 12c0-6.075-4.925-11-11-11Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Twitter',
+    href: 'https://twitter.com/debugra',
+    icon: (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+        <path d="M22.46 6c-.77.34-1.58.57-2.44.67a4.27 4.27 0 0 0 1.88-2.36 8.51 8.51 0 0 1-2.7 1.04 4.22 4.22 0 0 0-7.18 3.85A12 12 0 0 1 3.11 4.7a4.22 4.22 0 0 0 1.3 5.63 4.2 4.2 0 0 1-1.92-.53v.06a4.22 4.22 0 0 0 3.38 4.14 4.26 4.26 0 0 1-1.91.07 4.22 4.22 0 0 0 3.94 2.93A8.48 8.48 0 0 1 2 19.54a11.99 11.99 0 0 0 6.49 1.9c7.79 0 12.05-6.45 12.05-12.04 0-.18 0-.36-.01-.54A8.6 8.6 0 0 0 22.46 6Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Email',
+    href: 'mailto:support@debugra.tech',
+    icon: (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+        <path d="M3 6.75A2.75 2.75 0 0 1 5.75 4h12.5A2.75 2.75 0 0 1 21 6.75v10.5A2.75 2.75 0 0 1 18.25 20H5.75A2.75 2.75 0 0 1 3 17.25V6.75Zm2.13-.39 6.12 4.58a1.25 1.25 0 0 0 1.5 0l6.12-4.58A1.25 1.25 0 0 0 18.25 6H5.75c-.5 0-.95.24-1.25.66ZM19 8.7 13.3 13.03a3.75 3.75 0 0 1-4.6 0L5 8.7V17.25c0 .14.11.25.25.25h13.5c.14 0 .25-.11.25-.25V8.7Z" />
+      </svg>
+    ),
+  },
+];
+
 // ─── Tag accent colors ─────────────────────────────────────────────────────────
 const TAG_COLORS = {
   AI: { bg: 'rgba(139,92,246,0.15)', color: '#a78bfa' },
@@ -259,6 +296,80 @@ const TAG_COLORS = {
   Editor: { bg: 'rgba(59,130,246,0.12)', color: '#60a5fa' },
   Engine: { bg: 'rgba(249,115,22,0.12)', color: '#fb923c' },
 };
+
+const FooterSection = ({ newsletterEmail, setNewsletterEmail, onNewsletterSubmit }) => (
+  <footer className="landing-footer">
+    <div className="footer-grid">
+      <div>
+        <div className="footer-brand-row">
+          <img src="/icon-dark.svg" height="24" alt="Debugra logo" />
+          <div>
+            <p className="footer-brand-name">Debugra</p>
+            <p className="footer-brand-tag">In-browser debugging for builders.</p>
+          </div>
+        </div>
+        <p className="footer-text">
+          Debugra brings fast error fixing, live code execution, and collaboration into one polished
+          developer workspace.
+        </p>
+      </div>
+
+      <div className="footer-links">
+        <p className="footer-section-title">Quick links</p>
+        {FOOTER_LINKS.map((item) => (
+          <a key={item.label} className="footer-link" href={item.href}>
+            {item.label}
+          </a>
+        ))}
+      </div>
+
+      <div className="footer-newsletter">
+        <p className="footer-section-title">Stay updated</p>
+        <p className="footer-text footer-text-small">
+          Get occasional product updates, launch notes, and release news.
+        </p>
+        <form className="footer-newsletter-form" onSubmit={onNewsletterSubmit}>
+          <input
+            type="email"
+            value={newsletterEmail}
+            onChange={(event) => setNewsletterEmail(event.target.value)}
+            className="footer-input"
+            placeholder="you@example.com"
+            aria-label="Email for newsletter"
+            required
+          />
+          <button type="submit" className="footer-submit">
+            Subscribe
+          </button>
+        </form>
+        <div className="footer-social-row">
+          {SOCIAL_LINKS.map((item) => (
+            <a
+              key={item.label}
+              className="footer-social-link"
+              href={item.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={item.label}
+            >
+              {item.icon}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div className="footer-bottom-bar">
+      <p className="footer-bottom-copy">© 2026 Debugra. Crafted for developers, built for confidence.</p>
+      <div className="footer-bottom-links">
+        <a href="mailto:support@debugra.tech">support@debugra.tech</a>
+        <a href="https://github.com/omkhandare55/Debugra" target="_blank" rel="noreferrer">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </footer>
+);
 
 export default function LandingPage() {
   const navigate = useNavigate();
@@ -269,6 +380,7 @@ export default function LandingPage() {
   const [name, setName] = useState('');
   const [loading, setLoading] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [newsletterEmail, setNewsletterEmail] = useState('');
 
   const handleGoogle = async () => {
     try {
@@ -297,6 +409,13 @@ export default function LandingPage() {
       toast.error(err.message);
     }
     setLoading(false);
+  };
+
+  const handleNewsletterSubmit = (event) => {
+    event.preventDefault();
+    if (!newsletterEmail.trim()) return;
+    toast.success('Thanks! We will keep you posted.');
+    setNewsletterEmail('');
   };
 
   return (
@@ -670,21 +789,11 @@ export default function LandingPage() {
       </section>
 
       {/* ===== FOOTER ===== */}
-      <footer className="landing-footer">
-        <div className="d-flex align-items-center gap-2 justify-content-center mb-1">
-          <img src="/icon-dark.svg" height="14" alt="Debugra Logo" />
-          <span style={{ fontWeight: 600, color: '#e2e8f0' }}>Debugra</span>
-        </div>
-        <p style={{ margin: 0, fontSize: '0.72rem', color: '#4a4a6a' }}>
-          Built for Hackathon SVKM 2026 ·{' '}
-          <a
-            href="https://github.com/omkhandare55/Debugra"
-            style={{ color: '#6a6a8a', textDecoration: 'none' }}
-          >
-            GitHub
-          </a>
-        </p>
-      </footer>
+      <FooterSection
+        newsletterEmail={newsletterEmail}
+        setNewsletterEmail={setNewsletterEmail}
+        onNewsletterSubmit={handleNewsletterSubmit}
+      />
 
       {/* ===== LOGIN MODAL ===== */}
       {showLogin && (
